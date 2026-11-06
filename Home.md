@@ -17,6 +17,7 @@ New here? Start with **[Getting Started](Getting-Started)**.
 | Understand footprints, stacking, districts, wellbeing and power | [Mechanics Notes](Mechanics-Notes) |
 | Build a mod that talks to the live game | [Modding Guide](Modding-Guide) |
 | See what is planned or missing | [Roadmap](Roadmap) |
+| Know what each tool can touch before running it | [SECURITY.md](https://github.com/0xguy07/timberborn-tools/blob/main/SECURITY.md) in the repo |
 
 ## What is in the repo
 
