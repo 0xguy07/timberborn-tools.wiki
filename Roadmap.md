@@ -6,7 +6,7 @@ What is missing, what is planned, and where help is welcome. Nothing here is dat
 
 The highest-value gap. The mod shipped as version 0.8.0 and worked, but its C# source was never committed, so only the compiled `Code.dll` and `manifest.json` survive locally. Everything needed to rebuild it is on [Modding Guide](Modding-Guide): toolchain, registration, the main-thread job pump, the placement chain, every endpoint, and the runtime gotchas. The rebuild should also fix the two known bugs, auto-orientation and the unfinished-building reachability check.
 
-This needs the game running, so it waits for a session when it can.
+This needs the game running, so it waits for a session when it can. Build against the installed game's `Managed` folder: the game is on 1.1.2.7 and the saved 1.1.2.4 reference assemblies are stale for 628 of 658 files. A static API check against 1.1.2.7 is in `docs/modding-notes.md`.
 
 ## Map tools
 

@@ -29,6 +29,8 @@ A column must be solid from z=0 upward with no gaps.
 
 Getting this wrong is a silent killer. The game reads the metadata, starts the new game, then throws `IndexOutOfRangeException` in `MapIndexService.Unpack3D` from `TerrainMap.Load()` and dies with no in-game error. The trace only appears in `Player.log`. Terrain itself should stay at or below `MaxMapEditorTerrainHeight` (16).
 
+The 1.1.2.7 terrain loader carries the strings "Loaded map has heights exceeding map size" and "Terrain data height exceeds map size, truncating to fit", plus a `TerrainCutOffIssue` loading issue, so newer builds may truncate a wrong depth instead of crashing. That is inferred from string literals, not yet observed. Keep the depth right regardless.
+
 ## Water and soil
 
 `WaterMapNew`, `WaterEvaporationMap`, `SoilMoistureSimulator` and `SoilContaminationSimulator` all use arrays of `Width * Height * 2`, two stacked water levels, indexed:

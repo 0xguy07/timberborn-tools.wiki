@@ -108,7 +108,11 @@ name -> TemplateCollectionService.AllTemplates
 
 This produces a real construction site that beavers build with real materials, not a spawned freebie. Invalid placements throw cleanly and create nothing, so brute-forcing candidate tiles is safe and costs nothing. The game is a reliable placement oracle; trust it over your own occupancy model.
 
-### Known wrong in the last build
+### API check against 1.1.2.7
+
+The build notes above are from 1.1.2.4. On 2026-11-05 the installed game was 1.1.2.7, and 628 of its 658 managed assemblies differ from the 1.1.2.4 copies, including every one the mod touches. A static inspection of the current assemblies found every type and member the mod relied on still present under the same names, with two things to handle: `GameSaver.QueueSaveSkippingNameValidation` now takes a second argument, and the `EntitySetup` builder's nested type name needs confirming at compile time. `SingletonSystem.EventBus` with `[OnEvent]` handlers is available and would replace polling. The full table, including the save-format keys confirmed from string literals, is in `docs/modding-notes.md` in the repo.
+
+## Known wrong in the last build
 
 - **Auto-orientation is broken.** It keeps the first attempt as a fallback, which occupies the tile, so rotations 90, 180 and 270 fail with `InvalidOperationException`. It must delete each attempt before trying the next.
 - **`Accessible.ValidAccessible` appears to be false on unfinished buildings**, making the placement-time reachability check a false negative. Verify against `/unreachable` after construction finishes instead.
