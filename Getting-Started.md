@@ -10,7 +10,7 @@ pip install Pillow
 
 ## Play the sample map
 
-Copy `maps/Practice Valley.timber` into your Timberborn maps folder and it appears in the custom map list under its file name.
+Download `Practice Valley.timber` from the [latest release](https://github.com/0xguy07/timberborn-tools/releases/latest), or use `maps/Practice Valley.timber` from the clone. Copy it into your Timberborn maps folder and it appears in the custom map list under its file name.
 
 | Platform | Maps folder |
 |---|---|
