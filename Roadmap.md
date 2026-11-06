@@ -2,11 +2,9 @@
 
 What is missing, what is planned, and where help is welcome. Nothing here is dated; items move when they move.
 
-## Rebuild the Beaver Bridge mod source
+## Run the rebuilt Beaver Bridge mod in the game
 
-The highest-value gap. The mod shipped as version 0.8.0 and worked, but its C# source was never committed, so only the compiled `Code.dll` and `manifest.json` survive locally. Everything needed to rebuild it is on [Modding Guide](Modding-Guide): toolchain, registration, the main-thread job pump, the placement chain, every endpoint, and the runtime gotchas. The rebuild should also fix the two known bugs, auto-orientation and the unfinished-building reachability check.
-
-This needs the game running, so it waits for a session when it can. Build against the installed game's `Managed` folder: the game is on 1.1.2.7 and the saved 1.1.2.4 reference assemblies are stale for 628 of 658 files. A static API check against 1.1.2.7 is in `docs/modding-notes.md`.
+The source was rebuilt on 2026-11-05 as version 0.9.0 in `mods/BeaverBridge/src/`. It compiles against game 1.1.2.7 with zero warnings and its JSON and HTTP layers are unit-tested, but it has not been loaded in the game. First session with the game available: run `mods/BeaverBridge/install.sh`, start a colony, and check `/ping`, `/state`, `/place` and `/save` in that order. Expect runtime iteration; in 0.8.0 every API misuse compiled clean and failed at runtime. The auto-orientation bug is fixed by construction; the unfinished-building reachability caveat still needs a runtime check.
 
 ## Map tools
 

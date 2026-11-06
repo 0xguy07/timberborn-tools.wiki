@@ -50,6 +50,18 @@ claude mcp add timberborn -s user -- python3 "$PWD/bridge/timberborn_mcp.py"
 
 Saves are read from `~/Documents/Timberborn` or the platform save folder. Set `TIMBERBORN_DIR` to point elsewhere. The bridge never writes to a save. Tool list and caveats are on [Save Bridge](Save-Bridge).
 
+## Build the mod and the tools
+
+Both need the .NET SDK and nothing else; no packages are downloaded.
+
+```sh
+mods/BeaverBridge/install.sh                                   # build the mod and install it into the game's Mods folder
+dotnet run --project tools/apidump -- --out /tmp/api "<game Managed folder>"   # dump the game's API to text
+tools/sync-gamerefs.sh                                         # refresh a local copy of the game's assemblies
+```
+
+See [Modding Guide](Modding-Guide) for what the mod does and how it is built.
+
 ## Where things live locally
 
 | Path | What |

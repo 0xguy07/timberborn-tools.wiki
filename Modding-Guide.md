@@ -1,6 +1,6 @@
 # Modding Guide
 
-Build notes from Beaver Bridge, a mod that exposes the running game over local HTTP so an external agent can read and control a colony. Written against game version 1.1.2.4, Unity 6000.5.5f1, Mono, on the macOS Steam build. The mod's C# source was not preserved; this page is what is needed to rebuild it. See [Roadmap](Roadmap).
+Build notes from Beaver Bridge, a mod that exposes the running game over local HTTP so an external agent can read and control a colony. Written against game version 1.1.2.4, Unity 6000.5.5f1, Mono, on the macOS Steam build. The original source was lost; a 0.9.0 rebuild now lives in `mods/BeaverBridge/src/` in the repo, compiles against 1.1.2.7, and awaits its first in-game run. Build and install with `mods/BeaverBridge/install.sh`. See [Roadmap](Roadmap).
 
 ## Why build one
 
@@ -24,7 +24,7 @@ Mod layout:  ~/Documents/Timberborn/Mods/<Name>/
 
 The wiki is thin. The assemblies are not. A roughly 120-line `System.Reflection.Metadata` dumper, which needs no NuGet because it ships in the .NET runtime, lists every public type, base type, interface and member signature in any assembly. Set it to include protected members to find things like `Configurator.Configure()`.
 
-This is the single highest-leverage tool in the project. It turns "what does the API look like in this version" from guesswork into a grep.
+This is the single highest-leverage tool in the project. It turns "what does the API look like in this version" from guesswork into a grep. The repo now ships it as `tools/apidump`: `dotnet run --project tools/apidump -- --out DIR <Managed folder>` writes one greppable text file per assembly in under a second, and `tools/sync-gamerefs.sh` keeps a local copy of the assemblies current with the installed game.
 
 ## Architecture
 
